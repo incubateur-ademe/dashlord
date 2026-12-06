@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
-	"@version": "2.17.0",
-	"@generated": "Sun, 29 Nov 2026 08:03:27",
-	"created": "2026-11-29T08:03:27.289986265Z",
+	"@version": "2.17.1",
+	"@generated": "Sun, 6 Dec 2026 07:36:24",
+	"created": "2026-12-06T07:36:24.299699793Z",
 	"insights":[
 		{
 			"level": "Low",
@@ -10,7 +10,7 @@
 			"site": "",
 			"key": "insight.log.warn",
 			"description": "ZAP warnings logged - see the zap.log file for details",
-			"statistic": "8"
+			"statistic": "9"
 		},
 		{
 			"level": "Info",
@@ -18,7 +18,7 @@
 			"site": "https://www.territoiresentransitions.fr",
 			"key": "insight.code.2xx",
 			"description": "Percentage of responses with status code 2xx",
-			"statistic": "62"
+			"statistic": "61"
 		},
 		{
 			"level": "Info",
@@ -34,7 +34,7 @@
 			"site": "https://www.territoiresentransitions.fr",
 			"key": "insight.code.4xx",
 			"description": "Percentage of responses with status code 4xx",
-			"statistic": "35"
+			"statistic": "36"
 		},
 		{
 			"level": "Info",
@@ -66,7 +66,7 @@
 			"site": "https://www.territoiresentransitions.fr",
 			"key": "insight.endpoint.ctype.image/x-icon",
 			"description": "Percentage of endpoints with content type image/x-icon",
-			"statistic": "2"
+			"statistic": "1"
 		},
 		{
 			"level": "Info",
@@ -74,7 +74,7 @@
 			"site": "https://www.territoiresentransitions.fr",
 			"key": "insight.endpoint.ctype.text/css",
 			"description": "Percentage of endpoints with content type text/css",
-			"statistic": "5"
+			"statistic": "3"
 		},
 		{
 			"level": "Info",
@@ -82,15 +82,7 @@
 			"site": "https://www.territoiresentransitions.fr",
 			"key": "insight.endpoint.ctype.text/html",
 			"description": "Percentage of endpoints with content type text/html",
-			"statistic": "53"
-		},
-		{
-			"level": "Info",
-			"reason": "Informational",
-			"site": "https://www.territoiresentransitions.fr",
-			"key": "insight.endpoint.ctype.text/plain",
-			"description": "Percentage of endpoints with content type text/plain",
-			"statistic": "2"
+			"statistic": "55"
 		},
 		{
 			"level": "Info",
@@ -106,7 +98,7 @@
 			"site": "https://www.territoiresentransitions.fr",
 			"key": "insight.endpoint.total",
 			"description": "Count of total endpoints",
-			"statistic": "156"
+			"statistic": "152"
 		},
 		{
 			"level": "Info",
@@ -114,7 +106,7 @@
 			"site": "https://www.territoiresentransitions.fr",
 			"key": "insight.response.slow",
 			"description": "Percentage of slow responses",
-			"statistic": "73"
+			"statistic": "98"
 		}
 	],
 	"site":[ 
@@ -126,6 +118,66 @@
 			"alerts": [ 
 				{
 					"pluginid": "10055",
+					"alertRef": "10055-4",
+					"alert": "CSP: Wildcard Directive",
+					"name": "CSP: Wildcard Directive",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "30",
+							"uri": "https://www.territoiresentransitions.fr",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-MGY4YzcxYjAtNGViZi00NGU2LTkxMDAtZTRmNGJkODU4ZTUx' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"otherinfo": "The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:\nworker-src"
+						},
+						{
+							"id": "27",
+							"uri": "https://www.territoiresentransitions.fr",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-NTM5OGFiYTgtODg1My00MTgyLTkyYzQtNjNlZTdmOGUxNTQy' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"otherinfo": "The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:\nworker-src"
+						},
+						{
+							"id": "11",
+							"uri": "https://www.territoiresentransitions.fr/robots.txt",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/robots.txt",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-OTliYmRlMjAtZTliMi00MjNhLWJkMjItMjAwNWQ4ZWQ5ZjFm' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"otherinfo": "The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:\nworker-src"
+						},
+						{
+							"id": "20",
+							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-YzFhMGVjNGYtNTBlMy00MmQ0LTk0NGEtNDllZGUwNTNmZTNj' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"otherinfo": "The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:\nworker-src"
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "<p>The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined:</p><p>worker-src</p>",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10055",
 					"alertRef": "10055-6",
 					"alert": "CSP: style-src unsafe-inline",
 					"name": "CSP: style-src unsafe-inline",
@@ -135,94 +187,54 @@
 					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
 					"instances":[ 
 						{
-							"id": "37",
-							"uri": "https://www.territoiresentransitions.fr",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr",
-							"method": "GET",
-							"param": "content-security-policy",
-							"attack": "",
-							"evidence": "default-src 'self'; script-src 'self' 'nonce-Yjg4Zjc2ZGUtMTQ5Ny00OTFjLWExOTMtMTQ5ZGUxZDQwYzkx' 'strict-dynamic' *.axept.io https://eu.i.posthog.com client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://eu.i.posthog.com *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
-							"otherinfo": "style-src includes unsafe-inline."
-						},
-						{
-							"id": "43",
-							"uri": "https://www.territoiresentransitions.fr",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr",
-							"method": "GET",
-							"param": "content-security-policy",
-							"attack": "",
-							"evidence": "default-src 'self'; script-src 'self' 'nonce-ZmRhZGNmYjQtOGZmOS00M2M4LWE0MzUtNmUyZTc0NmJhNzQ3' 'strict-dynamic' *.axept.io https://eu.i.posthog.com client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://eu.i.posthog.com *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
-							"otherinfo": "style-src includes unsafe-inline."
-						},
-						{
-							"id": "74",
-							"uri": "https://www.territoiresentransitions.fr/",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/",
-							"method": "GET",
-							"param": "content-security-policy",
-							"attack": "",
-							"evidence": "default-src 'self'; script-src 'self' 'nonce-ZjczNDViM2ItMWI0YS00NDY5LTgyY2ItOWE5YWYxYmRiODFl' 'strict-dynamic' *.axept.io https://eu.i.posthog.com client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://eu.i.posthog.com *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
-							"otherinfo": "style-src includes unsafe-inline."
-						},
-						{
-							"id": "72",
-							"uri": "https://www.territoiresentransitions.fr/faq",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/faq",
-							"method": "GET",
-							"param": "content-security-policy",
-							"attack": "",
-							"evidence": "default-src 'self'; script-src 'self' 'nonce-YmUyZDQyYTUtYTU4MS00ZGE3LWFmNGUtZTVmOWNiMGFiNzU0' 'strict-dynamic' *.axept.io https://eu.i.posthog.com client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://eu.i.posthog.com *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
-							"otherinfo": "style-src includes unsafe-inline."
-						},
-						{
 							"id": "31",
+							"uri": "https://www.territoiresentransitions.fr",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-MGY4YzcxYjAtNGViZi00NGU2LTkxMDAtZTRmNGJkODU4ZTUx' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "28",
+							"uri": "https://www.territoiresentransitions.fr",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-NTM5OGFiYTgtODg1My00MTgyLTkyYzQtNjNlZTdmOGUxNTQy' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "12",
+							"uri": "https://www.territoiresentransitions.fr/robots.txt",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/robots.txt",
+							"method": "GET",
+							"param": "Content-Security-Policy",
+							"attack": "",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-OTliYmRlMjAtZTliMi00MjNhLWJkMjItMjAwNWQ4ZWQ5ZjFm' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"otherinfo": "style-src includes unsafe-inline."
+						},
+						{
+							"id": "21",
 							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
 							"method": "GET",
-							"param": "content-security-policy",
+							"param": "Content-Security-Policy",
 							"attack": "",
-							"evidence": "default-src 'self'; script-src 'self' 'nonce-MmVmMzUzMjUtNjljZi00ZTk2LThjOTMtMmMxYjUzMzMxYjE4' 'strict-dynamic' *.axept.io https://eu.i.posthog.com client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://eu.i.posthog.com *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-YzFhMGVjNGYtNTBlMy00MmQ0LTk0NGEtNDllZGUwNTNmZTNj' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
 							"otherinfo": "style-src includes unsafe-inline."
 						}
 					],
-					"count": "5",
-					"systemic": true,
+					"count": "4",
+					"systemic": false,
 					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
 					"otherinfo": "<p>style-src includes unsafe-inline.</p>",
 					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
 					"cweid": "693",
 					"wascid": "15",
 					"sourceid": "1"
-				},
-				{
-					"pluginid": "10038",
-					"alertRef": "10038-1",
-					"alert": "Content Security Policy (CSP) Header Not Set",
-					"name": "Content Security Policy (CSP) Header Not Set",
-					"riskcode": "2",
-					"confidence": "3",
-					"riskdesc": "Medium (High)",
-					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
-					"instances":[ 
-						{
-							"id": "96",
-							"uri": "https://www.territoiresentransitions.fr/cdn-cgi/l/email-protection",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/cdn-cgi\/l\/email-protection",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						}
-					],
-					"count": "1",
-					"systemic": false,
-					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
-					"otherinfo": "",
-					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
-					"cweid": "693",
-					"wascid": "15",
-					"sourceid": "327"
 				},
 				{
 					"pluginid": "90003",
@@ -235,53 +247,53 @@
 					"desc": "<p>The integrity attribute is missing on a script or link tag served by an external server. The integrity tag prevents an attacker who have gained access to this server from injecting a malicious content.</p>",
 					"instances":[ 
 						{
-							"id": "57",
+							"id": "33",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<link rel=\"preload\" href=\"https://static.axept.io/sdk-slim.js\" as=\"script\" nonce=\"Yjg4Zjc2ZGUtMTQ5Ny00OTFjLWExOTMtMTQ5ZGUxZDQwYzkx\"/>",
+							"evidence": "<link rel=\"preload\" href=\"https://static.axept.io/sdk-slim.js\" as=\"script\" nonce=\"MGY4YzcxYjAtNGViZi00NGU2LTkxMDAtZTRmNGJkODU4ZTUx\"/>",
 							"otherinfo": ""
 						},
 						{
-							"id": "56",
+							"id": "35",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<link rel=\"preload\" href=\"https://static.axept.io/sdk-slim.js\" as=\"script\" nonce=\"ZmRhZGNmYjQtOGZmOS00M2M4LWE0MzUtNmUyZTc0NmJhNzQ3\"/>",
+							"evidence": "<link rel=\"preload\" href=\"https://static.axept.io/sdk-slim.js\" as=\"script\" nonce=\"NTM5OGFiYTgtODg1My00MTgyLTkyYzQtNjNlZTdmOGUxNTQy\"/>",
 							"otherinfo": ""
 						},
 						{
-							"id": "78",
-							"uri": "https://www.territoiresentransitions.fr/",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/",
+							"id": "55",
+							"uri": "https://www.territoiresentransitions.fr/collectivites",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/collectivites",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<link rel=\"preload\" href=\"https://static.axept.io/sdk-slim.js\" as=\"script\" nonce=\"ZjczNDViM2ItMWI0YS00NDY5LTgyY2ItOWE5YWYxYmRiODFl\"/>",
+							"evidence": "<link rel=\"preload\" href=\"https://static.axept.io/sdk-slim.js\" as=\"script\" nonce=\"NmVkNTg3Y2ItYjVkYS00NjcxLTg3MTItZTg2NGY5OGQxNmY4\"/>",
 							"otherinfo": ""
 						},
 						{
-							"id": "75",
-							"uri": "https://www.territoiresentransitions.fr/faq",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/faq",
+							"id": "25",
+							"uri": "https://www.territoiresentransitions.fr/robots.txt",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/robots.txt",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<link rel=\"preload\" href=\"https://static.axept.io/sdk-slim.js\" as=\"script\" nonce=\"YmUyZDQyYTUtYTU4MS00ZGE3LWFmNGUtZTVmOWNiMGFiNzU0\"/>",
+							"evidence": "<link rel=\"preload\" href=\"https://static.axept.io/sdk-slim.js\" as=\"script\" nonce=\"OTliYmRlMjAtZTliMi00MjNhLWJkMjItMjAwNWQ4ZWQ5ZjFm\"/>",
 							"otherinfo": ""
 						},
 						{
-							"id": "32",
+							"id": "24",
 							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<link rel=\"preload\" href=\"https://static.axept.io/sdk-slim.js\" as=\"script\" nonce=\"MmVmMzUzMjUtNjljZi00ZTk2LThjOTMtMmMxYjUzMzMxYjE4\"/>",
+							"evidence": "<link rel=\"preload\" href=\"https://static.axept.io/sdk-slim.js\" as=\"script\" nonce=\"YzFhMGVjNGYtNTBlMy00MmQ0LTk0NGEtNDllZGUwNTNmZTNj\"/>",
 							"otherinfo": ""
 						}
 					],
@@ -305,44 +317,44 @@
 					"desc": "<p>The server has responded with a redirect that seems to provide a large response. This may indicate that although the server sent a redirect it also responded with body content (which may include sensitive details, PII, etc.).</p>",
 					"instances":[ 
 						{
-							"id": "97",
+							"id": "109",
 							"uri": "https://www.territoiresentransitions.fr/actus/196/webinaires-territoire-engage-2026",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/actus\/196\/webinaires-territoire-engage-2026",
 							"method": "GET",
 							"param": "",
 							"attack": "",
 							"evidence": "",
-							"otherinfo": "Location header URI length: 65 [/actus/ia0o1dtlbhjm3acg2huvfhqf/webinaires-territoire-engage-2026].\nPredicted response size: 365.\nResponse Body Length: 16,396."
+							"otherinfo": "Location header URI length: 65 [/actus/ia0o1dtlbhjm3acg2huvfhqf/webinaires-territoire-engage-2026].\nPredicted response size: 365.\nResponse Body Length: 16,145."
 						},
 						{
-							"id": "106",
+							"id": "117",
 							"uri": "https://www.territoiresentransitions.fr/actus/bcjoptkdsf133u5ovr81yimo",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/actus\/bcjoptkdsf133u5ovr81yimo",
 							"method": "GET",
 							"param": "",
 							"attack": "",
 							"evidence": "",
-							"otherinfo": "Location header URI length: 102 [/actus/bcjoptkdsf133u5ovr81yimo/le-depot-reglementaire-des-pcaet-arrive-sur-territoires-en-transitions].\nPredicted response size: 402.\nResponse Body Length: 15,578."
+							"otherinfo": "Location header URI length: 102 [/actus/bcjoptkdsf133u5ovr81yimo/le-depot-reglementaire-des-pcaet-arrive-sur-territoires-en-transitions].\nPredicted response size: 402.\nResponse Body Length: 15,327."
 						},
 						{
-							"id": "102",
+							"id": "115",
 							"uri": "https://www.territoiresentransitions.fr/actus/lfh3ikrktnge1sbmhs9y2t2m",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/actus\/lfh3ikrktnge1sbmhs9y2t2m",
 							"method": "GET",
 							"param": "",
 							"attack": "",
 							"evidence": "",
-							"otherinfo": "Location header URI length: 85 [/actus/lfh3ikrktnge1sbmhs9y2t2m/structurer-sa-transition-ecologique-exemples-concrets].\nPredicted response size: 385.\nResponse Body Length: 15,561."
+							"otherinfo": "Location header URI length: 85 [/actus/lfh3ikrktnge1sbmhs9y2t2m/structurer-sa-transition-ecologique-exemples-concrets].\nPredicted response size: 385.\nResponse Body Length: 15,310."
 						}
 					],
 					"count": "3",
 					"systemic": false,
 					"solution": "<p>Ensure that no sensitive information is leaked via redirect responses. Redirect responses should have almost no content.</p>",
-					"otherinfo": "<p>Location header URI length: 65 [/actus/ia0o1dtlbhjm3acg2huvfhqf/webinaires-territoire-engage-2026].</p><p>Predicted response size: 365.</p><p>Response Body Length: 16,396.</p>",
+					"otherinfo": "<p>Location header URI length: 65 [/actus/ia0o1dtlbhjm3acg2huvfhqf/webinaires-territoire-engage-2026].</p><p>Predicted response size: 365.</p><p>Response Body Length: 16,145.</p>",
 					"reference": "",
 					"cweid": "201",
 					"wascid": "13",
-					"sourceid": "342"
+					"sourceid": "333"
 				},
 				{
 					"pluginid": "10055",
@@ -355,58 +367,48 @@
 					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
 					"instances":[ 
 						{
-							"id": "36",
+							"id": "29",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
-							"param": "content-security-policy",
+							"param": "Content-Security-Policy",
 							"attack": "",
-							"evidence": "default-src 'self'; script-src 'self' 'nonce-Yjg4Zjc2ZGUtMTQ5Ny00OTFjLWExOTMtMTQ5ZGUxZDQwYzkx' 'strict-dynamic' *.axept.io https://eu.i.posthog.com client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://eu.i.posthog.com *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-MGY4YzcxYjAtNGViZi00NGU2LTkxMDAtZTRmNGJkODU4ZTUx' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
 							"otherinfo": "Warnings:\nDuplicate host https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app\n"
 						},
 						{
-							"id": "42",
+							"id": "26",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
-							"param": "content-security-policy",
+							"param": "Content-Security-Policy",
 							"attack": "",
-							"evidence": "default-src 'self'; script-src 'self' 'nonce-ZmRhZGNmYjQtOGZmOS00M2M4LWE0MzUtNmUyZTc0NmJhNzQ3' 'strict-dynamic' *.axept.io https://eu.i.posthog.com client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://eu.i.posthog.com *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-NTM5OGFiYTgtODg1My00MTgyLTkyYzQtNjNlZTdmOGUxNTQy' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
 							"otherinfo": "Warnings:\nDuplicate host https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app\n"
 						},
 						{
-							"id": "73",
-							"uri": "https://www.territoiresentransitions.fr/",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/",
+							"id": "10",
+							"uri": "https://www.territoiresentransitions.fr/robots.txt",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/robots.txt",
 							"method": "GET",
-							"param": "content-security-policy",
+							"param": "Content-Security-Policy",
 							"attack": "",
-							"evidence": "default-src 'self'; script-src 'self' 'nonce-ZjczNDViM2ItMWI0YS00NDY5LTgyY2ItOWE5YWYxYmRiODFl' 'strict-dynamic' *.axept.io https://eu.i.posthog.com client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://eu.i.posthog.com *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-OTliYmRlMjAtZTliMi00MjNhLWJkMjItMjAwNWQ4ZWQ5ZjFm' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
 							"otherinfo": "Warnings:\nDuplicate host https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app\n"
 						},
 						{
-							"id": "71",
-							"uri": "https://www.territoiresentransitions.fr/faq",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/faq",
-							"method": "GET",
-							"param": "content-security-policy",
-							"attack": "",
-							"evidence": "default-src 'self'; script-src 'self' 'nonce-YmUyZDQyYTUtYTU4MS00ZGE3LWFmNGUtZTVmOWNiMGFiNzU0' 'strict-dynamic' *.axept.io https://eu.i.posthog.com client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://eu.i.posthog.com *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
-							"otherinfo": "Warnings:\nDuplicate host https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app\n"
-						},
-						{
-							"id": "30",
+							"id": "19",
 							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
 							"method": "GET",
-							"param": "content-security-policy",
+							"param": "Content-Security-Policy",
 							"attack": "",
-							"evidence": "default-src 'self'; script-src 'self' 'nonce-MmVmMzUzMjUtNjljZi00ZTk2LThjOTMtMmMxYjUzMzMxYjE4' 'strict-dynamic' *.axept.io https://eu.i.posthog.com client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://eu.i.posthog.com *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
+							"evidence": "default-src 'self'; script-src 'self' 'nonce-YzFhMGVjNGYtNTBlMy00MmQ0LTk0NGEtNDllZGUwNTNmZTNj' 'strict-dynamic' *.axept.io https://p.territoiresentransitions.fr client.crisp.chat *.googletagmanager.com *.adform.net https://snap.licdn.com; style-src 'self' 'unsafe-inline' client.crisp.chat fonts.axept.io; img-src 'self' blob: data: ytimg.com px.ads.linkedin.com https://ad.doubleclick.net https://ade.googlesyndication.com https://adservice.google.com https://www.googletagmanager.com *.seadform.net server.adform.net https://axeptio.imgix.net https://favicons.axept.io https://image.crisp.chat https://client.crisp.chat https://px4.ads.linkedin.com https://phenomenal-trust-ee3da2c906.media.strapiapp.com https://*.media.strapiapp.com; font-src 'self' client.crisp.chat fonts.axept.io; object-src 'none'; connect-src 'self' https://phenomenal-trust-ee3da2c906.strapiapp.com https://api.territoiresentransitions.fr ws://0.0.0.0:3000 https://p.territoiresentransitions.fr *.axept.io client.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat https://px.ads.linkedin.com www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google.com https://www.googleadservices.com https://ad.doubleclick.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src youtube.com www.youtube.com dailymotion.com www.dailymotion.com tube.numerique.gouv.fr *.adform.net https://td.doubleclick.net https://www.googletagmanager.com https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app; block-all-mixed-content; upgrade-insecure-requests;",
 							"otherinfo": "Warnings:\nDuplicate host https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app\n"
 						}
 					],
-					"count": "5",
-					"systemic": true,
+					"count": "4",
+					"systemic": false,
 					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
 					"otherinfo": "<p>Warnings:</p><p>Duplicate host https://statpublicimpact-mzzpl2qqhn4utcnbfhaop6.streamlit.app</p><p></p>",
 					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://web.dev/articles/csp#resource-options</p>",
@@ -425,7 +427,7 @@
 					"desc": "<p>Cross-Origin-Embedder-Policy header is a response header that prevents a document from loading any cross-origin resources that don't explicitly grant the document permission (using CORP or CORS).</p>",
 					"instances":[ 
 						{
-							"id": "23",
+							"id": "46",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
@@ -433,16 +435,36 @@
 							"attack": "",
 							"evidence": "",
 							"otherinfo": ""
+						},
+						{
+							"id": "62",
+							"uri": "https://www.territoiresentransitions.fr/collectivites",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/collectivites",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "69",
+							"uri": "https://www.territoiresentransitions.fr/demarche-pcaet",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/demarche-pcaet",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
 						}
 					],
-					"count": "1",
+					"count": "3",
 					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
 					"cweid": "693",
 					"wascid": "14",
-					"sourceid": "7"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "90004",
@@ -455,7 +477,7 @@
 					"desc": "<p>Cross-Origin-Opener-Policy header is a response header that allows a site to control if others included documents share the same browsing context. Sharing the same browsing context with untrusted documents might lead to data leak.</p>",
 					"instances":[ 
 						{
-							"id": "25",
+							"id": "47",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
@@ -463,16 +485,36 @@
 							"attack": "",
 							"evidence": "",
 							"otherinfo": ""
+						},
+						{
+							"id": "63",
+							"uri": "https://www.territoiresentransitions.fr/collectivites",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/collectivites",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "70",
+							"uri": "https://www.territoiresentransitions.fr/demarche-pcaet",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/demarche-pcaet",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
 						}
 					],
-					"count": "1",
+					"count": "3",
 					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Opener-Policy header appropriately, and that it sets the Cross-Origin-Opener-Policy header to 'same-origin' for documents.</p><p>'same-origin-allow-popups' is considered as less secured and should be avoided.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Opener-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-opener-policy).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy</p>",
 					"cweid": "693",
 					"wascid": "14",
-					"sourceid": "7"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "90004",
@@ -485,7 +527,7 @@
 					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
 					"instances":[ 
 						{
-							"id": "21",
+							"id": "45",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
@@ -495,9 +537,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "35",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/0d6d192d4341f61b.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/0d6d192d4341f61b.css",
+							"id": "61",
+							"uri": "https://www.territoiresentransitions.fr/collectivites",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/collectivites",
 							"method": "GET",
 							"param": "Cross-Origin-Resource-Policy",
 							"attack": "",
@@ -505,29 +547,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "41",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/ce178d2b3058a5fe.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/ce178d2b3058a5fe.css",
-							"method": "GET",
-							"param": "Cross-Origin-Resource-Policy",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "46",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/f1c77c8d1723f9c8.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/f1c77c8d1723f9c8.css",
-							"method": "GET",
-							"param": "Cross-Origin-Resource-Policy",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "11",
-							"uri": "https://www.territoiresentransitions.fr/robots.txt",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/robots.txt",
+							"id": "68",
+							"uri": "https://www.territoiresentransitions.fr/demarche-pcaet",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/demarche-pcaet",
 							"method": "GET",
 							"param": "Cross-Origin-Resource-Policy",
 							"attack": "",
@@ -535,14 +557,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "5",
-					"systemic": true,
+					"count": "3",
+					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
 					"cweid": "693",
 					"wascid": "14",
-					"sourceid": "7"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "10063",
@@ -555,7 +577,7 @@
 					"desc": "<p>Permissions Policy Header is an added layer of security that helps to restrict from unauthorized access or usage of browser/client features by web resources. This policy ensures the user privacy by limiting or specifying the features of the browsers can be used by the web resources. Permissions Policy provides a set of standard HTTP headers that allow website owners to limit which features of browsers can be used by the page such as camera, microphone, location, full screen etc.</p>",
 					"instances":[ 
 						{
-							"id": "20",
+							"id": "44",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
@@ -565,29 +587,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "66",
-							"uri": "https://www.territoiresentransitions.fr/",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "62",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/chunks/webpack-f5fe9087edfad9cc.js",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/chunks\/webpack-f5fe9087edfad9cc.js",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
 							"id": "60",
-							"uri": "https://www.territoiresentransitions.fr/faq",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/faq",
+							"uri": "https://www.territoiresentransitions.fr/collectivites",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/collectivites",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -595,7 +597,27 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "14",
+							"id": "67",
+							"uri": "https://www.territoiresentransitions.fr/demarche-pcaet",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/demarche-pcaet",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "41",
+							"uri": "https://www.territoiresentransitions.fr/robots.txt",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/robots.txt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
 							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
 							"method": "GET",
@@ -612,7 +634,147 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy</p><p>https://developer.chrome.com/blog/feature-policy/</p><p>https://scotthelme.co.uk/a-new-security-header-feature-policy/</p><p>https://w3c.github.io/webappsec-feature-policy/</p><p>https://www.smashingmagazine.com/2018/12/feature-policy/</p>",
 					"cweid": "693",
 					"wascid": "15",
-					"sourceid": "7"
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10035",
+					"alertRef": "10035-1",
+					"alert": "Strict-Transport-Security Header Not Set",
+					"name": "Strict-Transport-Security Header Not Set",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>HTTP Strict Transport Security (HSTS) is a web security policy mechanism whereby a web server declares that complying user agents (such as a web browser) are to interact with it using only secure HTTPS connections (i.e. HTTP layered over TLS/SSL). HSTS is an IETF standards track protocol and is specified in RFC 6797.</p>",
+					"instances":[ 
+						{
+							"id": "32",
+							"uri": "https://www.territoiresentransitions.fr",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "54",
+							"uri": "https://www.territoiresentransitions.fr/collectivites",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/collectivites",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "56",
+							"uri": "https://www.territoiresentransitions.fr/demarche-pcaet",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/demarche-pcaet",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "https://www.territoiresentransitions.fr/robots.txt",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/robots.txt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to enforce Strict-Transport-Security.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html</p><p>https://community.owasp.org/Security_Headers</p><p>https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security</p><p>https://caniuse.com/stricttransportsecurity</p><p>https://datatracker.ietf.org/doc/html/rfc6797</p>",
+					"cweid": "319",
+					"wascid": "15",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "36",
+							"uri": "https://www.territoiresentransitions.fr",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "79",
+							"uri": "https://www.territoiresentransitions.fr/actus",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/actus",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "58",
+							"uri": "https://www.territoiresentransitions.fr/collectivites",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/collectivites",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "65",
+							"uri": "https://www.territoiresentransitions.fr/demarche-pcaet",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/demarche-pcaet",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "76",
+							"uri": "https://www.territoiresentransitions.fr/faq",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/faq",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://community.owasp.org/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "10094",
@@ -625,104 +787,104 @@
 					"desc": "<p>Base64 encoded data was disclosed by the application/web server. Note: in the interests of performance not all base64 strings in the response were analyzed individually, the entire response should be looked at by the analyst/security team/developer(s).</p>",
 					"instances":[ 
 						{
-							"id": "22",
-							"uri": "https://www.territoiresentransitions.fr",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "nonce-Yjg4Zjc2ZGUtMTQ5Ny00OTFjLWExOTMtMTQ5ZGUxZDQwYzkx",
-							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFD#\uFFFD\uFFFDcsfFR\uFFFD\\x0013C\uFFFDr\uFFFDC\uFFFD\\x00162\uFFFD\\x0013\\x0013\uFFFD2\uFFFD\\x0013C\uFFFDFS\\x0016CC\\x00063\uFFFD"
-						},
-						{
 							"id": "13",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "nonce-ZmRhZGNmYjQtOGZmOS00M2M4LWE0MzUtNmUyZTc0NmJhNzQ3",
-							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFDfF\\x0016F6f#B\u04C6fc\uFFFD\uFFFDC63\uFFFD\uFFFD\\x0013C3R\uFFFDfS&SsCf&\\x0013sC"
+							"evidence": "nonce-MGY4YzcxYjAtNGViZi00NGU2LTkxMDAtZTRmNGJkODU4ZTUx",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFD\\x0006c\uFFFD3s\\x0016#\\x0002\uFFFDFV&b\uFFFDCFSb\u04D3\\x0013\\x0003\\x0002\uFFFDSFcF&C\uFFFDS\uFFFDSS"
 						},
 						{
-							"id": "64",
+							"id": "18",
+							"uri": "https://www.territoiresentransitions.fr",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "nonce-NTM5OGFiYTgtODg1My00MTgyLTkyYzQtNjNlZTdmOGUxNTQy",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFDS3\uFFFD\uFFFD\\x0016&\\x0013\uFFFD\u04C3\uFFFDS2\uFFFDC\\x0013\uFFFD\"\u04D3&3B\uFFFDc6VSvc\uFFFDS\\x0013SC"
+						},
+						{
+							"id": "82",
 							"uri": "https://www.territoiresentransitions.fr/",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "nonce-ZjczNDViM2ItMWI0YS00NDY5LTgyY2ItOWE5YWYxYmRiODFl",
-							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFDcs3CV#6\"\uFFFD\\x0016#F\\x0012\uFFFDCCc\uFFFD\u04C3&6\"\u04D6\\x0013\uFFFD\\x0016c\\x0016&F#\uFFFD\\x0016"
+							"evidence": "nonce-ZDViMTM2MmMtN2NmOC00ODA4LWI5MjAtOWU5MzgyNzk5NTM4",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFDCV#\\x00133c&2\uFFFDv6c\uFFFD\uFFFDC\uFFFD\\x0003\uFFFD\uFFFD#\uFFFD#\\x0002\u04D6S\uFFFD3\uFFFD#s\uFFFD\uFFFDS3"
 						},
 						{
-							"id": "33",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/0d6d192d4341f61b.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/0d6d192d4341f61b.css",
+							"id": "71",
+							"uri": "https://www.territoiresentransitions.fr/actus",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/actus",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "VjQH0tvhidw4I1H0JFc3gT7Mnreri2qDlUbp5nIM7kpeBfKq8p8u5YR0PG2mRaCfHwOVGfbqTbDgPkLQzbp8zhMxVXIKgJCyy6O3tGocTVfZJQlDn7j3FafwRQrrB0jNN0",
-							"otherinfo": "V4\\x0007\uFFFD\uFFFD\uFFFD\uFFFD8#Q\uFFFD$W7\uFFFD>\u031E\uFFFD\uFFFD\uFFFDj\uFFFD\uFFFDF\uFFFD\uFFFDr\\x000c\uFFFDJ^\\x0005\uFFFD\uFFFD.\uFFFDt<m\uFFFDE\uFFFD\uFFFD\\x001f\\x0003\uFFFD\\x0019\uFFFD\uFFFDM\uFFFD\uFFFD>B\uFFFD\u037A|\uFFFD\\x00131Ur\n\uFFFD\uFFFD\uFFFD\u02E3\uFFFD\uFFFDj\\x001cMW\uFFFD%\tC\uFFFD\uFFFD\uFFFD\\x0015\uFFFD\uFFFDE\n\uFFFD\\x0007H\uFFFD7"
+							"evidence": "nonce-MDZlZjE0MDYtZmUwOS00OWUwLWI1MDUtMjNhMWIwZGVkZDQ1",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFD\\x0003fVc\\x0013C\\x0003b\uFFFDfS\\x0003\uFFFD\uFFFDC\uFFFDS\\x0002\uFFFD#S\\x0003R\uFFFD#6\\x0013\\x0016#\\x0006FVFCC"
 						},
 						{
 							"id": "52",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/50e0741f928730fa.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/50e0741f928730fa.css",
+							"uri": "https://www.territoiresentransitions.fr/collectivites",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/collectivites",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "QIykkG7qeW7gDKuQGvgiQFNtmngGKZ4fNTjjfFf4vrgePO",
-							"otherinfo": "@\uFFFD\uFFFD\uFFFDn\uFFFDyn\uFFFD\\x000c\uFFFD\uFFFD\\x001a\uFFFD\"@Sm\uFFFDx\\x0006)\uFFFD\\x001f58\uFFFD|W\uFFFD\uFFFD\uFFFD\\x001e<"
+							"evidence": "nonce-NmVkNTg3Y2ItYjVkYS00NjcxLTg3MTItZTg2NGY5OGQxNmY4",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFDfVCS\uFFFDv6\"\uFFFD#VF\\x0012\uFFFDCcs\\x0012\u04C3s\\x0013\"\uFFFDS\uFFFDcFc\uFFFD\uFFFDC\\x0013fc"
 						},
 						{
-							"id": "49",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/6c6e82507446b915.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/6c6e82507446b915.css",
+							"id": "83",
+							"uri": "https://www.territoiresentransitions.fr/contact",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/contact",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "2FFaPBwmtaCvoY6hfuWtWY5W4ZH1r67e4KwLiY0F6j8tkLomccbw2xFLe3cF8dJWhnR55iPSxKRVZtiThqEZs95ln7MdVIjd",
-							"otherinfo": "\uFFFDQZ<\\x001c&\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD~\uFFFDY\uFFFDV\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\\x000b\uFFFD\uFFFD\\x0005\uFFFD?-\uFFFD\uFFFD&q\uFFFD\uFFFD\uFFFD\\x0011K{w\\x0005\uFFFD\uFFFDV\uFFFDty\uFFFD#\uFFFD\u0124Uf\u0613\uFFFD\uFFFD\\x0019\uFFFD\uFFFDe\uFFFD\uFFFD\\x001dT\uFFFD\uFFFD"
+							"evidence": "nonce-ODEwN2JjMjUtOTI1YS00YmE5LThkYzctOTY1ZTMyYzJkOTUx",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFD\\x0013\\x0003v&3#R\u04D3#V\\x0012\uFFFDF&\\x0013\uFFFD\u04C6F3r\u04D3cVS3&3&C\uFFFDS"
 						},
 						{
-							"id": "39",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/ce178d2b3058a5fe.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/ce178d2b3058a5fe.css",
+							"id": "53",
+							"uri": "https://www.territoiresentransitions.fr/demarche-pcaet",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/demarche-pcaet",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "2FTylKokWvSnsp8vVNq23Um4P2lWMu6mYrU7fmZScuRA9Bm3ge8AlPky7esymCkJzLjtoTbgvKN3wYxKJlpDDGXKJhcDHPes1BJiVx",
-							"otherinfo": "\uFFFDT\uFFFD$Z\uFFFD\uFFFD\uFFFD\uFFFD/T\u06B6\uFFFDI\uFFFD?iV2\uFFFDb\uFFFD;~fRr\uFFFD@\uFFFD\\x0019\uFFFD\uFFFD\uFFFD\\x0000\uFFFD\uFFFD2\uFFFD\uFFFD2\uFFFD)\t\u0338\uFFFD6\u0F23w\uFFFD\uFFFDJ&ZC\\x000ce\uFFFD&\\x0017\\x0003\\x001c\uFFFD\uFFFD\uFFFD\\x0012bW"
+							"evidence": "nonce-YWIxNmE0MWMtMjhiNy00MzdlLTk1MDItOGNhYWFjZDMzZTJk",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFD\\x0016#\\x0013f\\x0013C\\x00162\uFFFD#\uFFFD#r\uFFFDC3vR\u04D3S\\x0003\"\u04C66\\x0016\\x0016\\x00166C36S&"
 						},
 						{
-							"id": "44",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/f1c77c8d1723f9c8.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/f1c77c8d1723f9c8.css",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "f8S6HhHNd77rFlvjKyArqaRBeFX4XMxQVGZn4T8H",
-							"otherinfo": "\u013A\\x001e\\x0011\uFFFDw\uFFFD\uFFFD\\x0016[\uFFFD+ +\uFFFD\uFFFDAxU\uFFFD\\\uFFFDPTfg\uFFFD?\\x0007"
-						},
-						{
-							"id": "58",
+							"id": "64",
 							"uri": "https://www.territoiresentransitions.fr/faq",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/faq",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "nonce-YmUyZDQyYTUtYTU4MS00ZGE3LWFmNGUtZTVmOWNiMGFiNzU0",
-							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFD&S&CC&\\x0013R\uFFFD\\x0013S\uFFFD\\x0012\uFFFDFF\\x0013r\uFFFD\\x0016cFR\uFFFDSVc\uFFFD6#\\x0006\\x0016#sS"
+							"evidence": "nonce-ZjFkOWYyMDItMzNhZS00MGI1LWEwZGQtNjk4MTZkOWYyMzQw",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFDc\\x0016C\uFFFDc#\\x0003\"\uFFFD36\\x0016R\uFFFDC\\x0006#R\uFFFD\\x0013\\x0006FB\uFFFDc\uFFFD\uFFFD\\x0013fC\uFFFDc#3C"
 						},
 						{
-							"id": "68",
+							"id": "84",
 							"uri": "https://www.territoiresentransitions.fr/plateforme-numerique",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/plateforme-numerique",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "nonce-MjRmYzlhZTAtNzlhNy00YTZiLWIwOWEtM2ViNGJjMTVkMWVh",
-							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFD#Ff3\uFFFD\\x0016S\\x0002\uFFFDs\uFFFD\\x0013r\uFFFDF\\x0013f\"\uFFFD#\\x0003\uFFFD\\x0012\uFFFD6V#F&3\\x0013VC\\x0016V"
+							"evidence": "nonce-ZTg2Y2UxY2EtMDVkZi00MWUwLThlNmEtZjI1ODUwMTg4OWFl",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFDS\uFFFDf6S\\x00166\\x0012\uFFFD\\x0003VFb\uFFFDC\\x0016S\\x0002\u04C6Sf\\x0012\uFFFDc#S\uFFFDS\\x0003\\x0013\uFFFD\uFFFD\uFFFD\\x0016"
+						},
+						{
+							"id": "85",
+							"uri": "https://www.territoiresentransitions.fr/programme",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/programme",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "nonce-MGY4YWFiNDEtNTQyMC00NDA4LWFhMmEtZjA1YzYwY2Q0NDBh",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFD\\x0006c\uFFFD\\x0016\\x0016#C\\x0012\uFFFDSC#\\x0002\uFFFDCC\\x0003\uFFFD\uFFFD\\x0016\\x0013&\\x0012\uFFFDc\\x0003V3c\\x00066CCC\\x0006"
 						},
 						{
 							"id": "0",
@@ -731,24 +893,24 @@
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "nonce-MzQ3OWEwYTUtOGFlNS00YjE5LWJiZGQtY2FkN2I3Mzk1ZTUy",
-							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFD3Cs\uFFFD\\x0013\\x0006\\x0013R\u04C6\\x0016SR\uFFFDF#\\x0013\uFFFD\uFFFD&&FB\uFFFD6\\x0016Cv#s3\uFFFDVSS"
+							"evidence": "nonce-OTliYmRlMjAtZTliMi00MjNhLWJkMjItMjAwNWQ4ZWQ5ZjFm",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\u34D6&&FS#\\x0002\uFFFDS\uFFFD#\"\uFFFDC#6\\x0012\uFFFD&C#\"\uFFFD#\\x0003\\x0003VC\uFFFDVC\uFFFDc\\x0016"
 						},
 						{
-							"id": "3",
+							"id": "5",
 							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "nonce-MmVmMzUzMjUtNjljZi00ZTk2LThjOTMtMmMxYjUzMzMxYjE4",
-							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFD&Vc3S3#R\uFFFDc\uFFFD6b\uFFFDFS\uFFFDb\u04C63\uFFFD2\uFFFD&3\\x0016#S333\\x0016#\\x0013"
+							"evidence": "nonce-YzFhMGVjNGYtNTBlMy00MmQ0LTk0NGEtNDllZGUwNTNmZTNj",
+							"otherinfo": "\uFFFD\uFFFD\uFFFD{\uFFFD3\\x0016\\x0013\\x0006V3Fb\uFFFDS\\x0006S2\uFFFDC&CB\u04D3CF\\x0012\uFFFDC\uFFFDVFS\\x0003S6fS6"
 						}
 					],
 					"count": "12",
 					"systemic": false,
 					"solution": "<p>Manually confirm that the Base64 data does not leak sensitive information, and that the data cannot be aggregated/used to exploit other vulnerabilities.</p>",
-					"otherinfo": "<p>\uFFFD\uFFFD\uFFFD{\uFFFD#\uFFFD\uFFFDcsfFR\uFFFD\\x0013C\uFFFDr\uFFFDC\uFFFD\\x00162\uFFFD\\x0013\\x0013\uFFFD2\uFFFD\\x0013C\uFFFDFS\\x0016CC\\x00063\uFFFD</p>",
+					"otherinfo": "<p>\uFFFD\uFFFD\uFFFD{\uFFFD\\x0006c\uFFFD3s\\x0016#\\x0002\uFFFDFV&b\uFFFDCFSb\u04D3\\x0013\\x0003\\x0002\uFFFDSFcF&C\uFFFDS\uFFFDSS</p>",
 					"reference": "<p>https://projects.webappsec.org/w/page/13246936/Information%20Leakage</p>",
 					"cweid": "319",
 					"wascid": "13",
@@ -765,7 +927,7 @@
 					"desc": "<p>The request appeared to contain sensitive information leaked in the URL. This can violate PCI and most organizational compliance policies. You can configure the list of strings for this check to add or remove values specific to your environment.</p>",
 					"instances":[ 
 						{
-							"id": "101",
+							"id": "113",
 							"uri": "https://www.territoiresentransitions.fr/contact?email=zaproxy%40example.com&message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&nom=ZAP&objet=pcaet&prenom=ZAP&tel=9999999999&website=ZAP",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/contact (email,message,nom,objet,prenom,tel,website)",
 							"method": "GET",
@@ -775,7 +937,7 @@
 							"otherinfo": "The URL contains email address(es)."
 						},
 						{
-							"id": "105",
+							"id": "112",
 							"uri": "https://www.territoiresentransitions.fr/contact?email=zaproxy%40example.com&message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&nom=ZAP&prenom=ZAP&tel=9999999999&website=ZAP",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/contact (email,message,nom,prenom,tel,website)",
 							"method": "GET",
@@ -792,7 +954,7 @@
 					"reference": "",
 					"cweid": "598",
 					"wascid": "13",
-					"sourceid": "341"
+					"sourceid": "332"
 				},
 				{
 					"pluginid": "10109",
@@ -805,53 +967,53 @@
 					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>",
 					"instances":[ 
 						{
-							"id": "98",
+							"id": "110",
 							"uri": "https://www.territoiresentransitions.fr/actus/196/webinaires-territoire-engage-2026",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/actus\/196\/webinaires-territoire-engage-2026",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<script src=\"/_next/static/chunks/5b77336f-6e07a5c1a9444d70.js\" async=\"\" nonce=\"NTdkZmI0YWMtZjZiYy00MjM5LWFkOTctMTk5MTM3MThmNzVh\"></script>",
+							"evidence": "<script src=\"/_next/static/chunks/5b77336f-6e07a5c1a9444d70.js\" async=\"\" nonce=\"NjNiNWU0ODEtZTBjZS00NmM2LWEyNTQtNTM5YjEzNDBlNjNl\"></script>",
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "107",
+							"id": "118",
 							"uri": "https://www.territoiresentransitions.fr/actus/bcjoptkdsf133u5ovr81yimo",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/actus\/bcjoptkdsf133u5ovr81yimo",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<script src=\"/_next/static/chunks/5b77336f-6e07a5c1a9444d70.js\" async=\"\" nonce=\"ZTdjYjUxNTAtNTVlMy00MWI3LWI4MTAtZWRhZmQzM2QwZWQx\"></script>",
+							"evidence": "<script src=\"/_next/static/chunks/5b77336f-6e07a5c1a9444d70.js\" async=\"\" nonce=\"ZDE2MmI4MDQtYzQ1OS00MTJhLTllMTAtYTgwZmIyNWViZmM2\"></script>",
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "103",
+							"id": "116",
 							"uri": "https://www.territoiresentransitions.fr/actus/lfh3ikrktnge1sbmhs9y2t2m",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/actus\/lfh3ikrktnge1sbmhs9y2t2m",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<script src=\"/_next/static/chunks/5b77336f-6e07a5c1a9444d70.js\" async=\"\" nonce=\"NDkzZWJlNDItZjk2ZS00Y2U0LWExNTgtZDBjOWI5YzlhMmJm\"></script>",
+							"evidence": "<script src=\"/_next/static/chunks/5b77336f-6e07a5c1a9444d70.js\" async=\"\" nonce=\"YTlhYmUxMzgtZjVlNy00NzQ5LTgyNzYtOTBlZDJkYWI2ZmQx\"></script>",
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "100",
+							"id": "111",
 							"uri": "https://www.territoiresentransitions.fr/programme/%2F_next%2Fstatic%2Fmedia%2Felectrifions-la-france.61c0eb8e.png&w=256&q=75",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/programme\/\/_next\/static\/media\/electrifions-la-france.61c0eb8e.png\u0026w=256\u0026q=75",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<script src=\"/_next/static/chunks/5b77336f-6e07a5c1a9444d70.js\" async=\"\" nonce=\"ODZlZjVmOTMtZjRhNS00Y2VlLWI0MGUtOGVkMjgyYzMyN2Rm\"></script>",
+							"evidence": "<script src=\"/_next/static/chunks/5b77336f-6e07a5c1a9444d70.js\" async=\"\" nonce=\"Njg4MmNjNzgtYjVkZi00YWUxLWIzNjctY2ViZTc1YjAwYzA5\"></script>",
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "99",
+							"id": "108",
 							"uri": "https://www.territoiresentransitions.fr/programme/%2F_next%2Fstatic%2Fmedia%2Felectrifions-la-france.61c0eb8e.png&w=96&q=75",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/programme\/\/_next\/static\/media\/electrifions-la-france.61c0eb8e.png\u0026w=96\u0026q=75",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<script src=\"/_next/static/chunks/5b77336f-6e07a5c1a9444d70.js\" async=\"\" nonce=\"ZTc0ZjVmNTMtNjE5Ny00YzVmLWE5OGYtYjAzNGZjN2RiNTE5\"></script>",
+							"evidence": "<script src=\"/_next/static/chunks/5b77336f-6e07a5c1a9444d70.js\" async=\"\" nonce=\"YjRkYWQ0NGQtODFmMi00MmU0LTk2MTQtMDUzYzk5MTcxYjYx\"></script>",
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						}
 					],
@@ -862,7 +1024,7 @@
 					"reference": "",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "342"
+					"sourceid": "333"
 				},
 				{
 					"pluginid": "10049",
@@ -875,7 +1037,7 @@
 					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
 					"instances":[ 
 						{
-							"id": "19",
+							"id": "42",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
@@ -885,19 +1047,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "65",
-							"uri": "https://www.territoiresentransitions.fr/",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "no-store",
-							"otherinfo": ""
-						},
-						{
 							"id": "59",
-							"uri": "https://www.territoiresentransitions.fr/faq",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/faq",
+							"uri": "https://www.territoiresentransitions.fr/collectivites",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/collectivites",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -905,7 +1057,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "9",
+							"id": "66",
+							"uri": "https://www.territoiresentransitions.fr/demarche-pcaet",
+							"nodeName": "https:\/\/www.territoiresentransitions.fr\/demarche-pcaet",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "40",
 							"uri": "https://www.territoiresentransitions.fr/robots.txt",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/robots.txt",
 							"method": "GET",
@@ -915,7 +1077,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "12",
+							"id": "38",
 							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
 							"method": "GET",
@@ -926,83 +1088,13 @@
 						}
 					],
 					"count": "5",
-					"systemic": false,
+					"systemic": true,
 					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "7"
-				},
-				{
-					"pluginid": "10050",
-					"alertRef": "10050-2",
-					"alert": "Retrieved from Cache",
-					"name": "Retrieved from Cache",
-					"riskcode": "0",
-					"confidence": "2",
-					"riskdesc": "Informational (Medium)",
-					"desc": "<p>The content was retrieved from a shared cache. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
-					"instances":[ 
-						{
-							"id": "63",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/chunks/webpack-f5fe9087edfad9cc.js",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/chunks\/webpack-f5fe9087edfad9cc.js",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "Age: 1099231",
-							"otherinfo": "The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use."
-						},
-						{
-							"id": "38",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/0d6d192d4341f61b.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/0d6d192d4341f61b.css",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "Age: 1099234",
-							"otherinfo": "The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use."
-						},
-						{
-							"id": "55",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/50e0741f928730fa.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/50e0741f928730fa.css",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "Age: 1578656",
-							"otherinfo": "The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use."
-						},
-						{
-							"id": "48",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/ce178d2b3058a5fe.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/ce178d2b3058a5fe.css",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "Age: 129",
-							"otherinfo": "The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use."
-						},
-						{
-							"id": "47",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/f1c77c8d1723f9c8.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/f1c77c8d1723f9c8.css",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "Age: 873766",
-							"otherinfo": "The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use."
-						}
-					],
-					"count": "5",
-					"systemic": true,
-					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
-					"otherinfo": "<p>The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use.</p>",
-					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.rfc-editor.org/rfc/rfc9110.html</p>",
-					"cweid": "525",
-					"wascid": "-1",
-					"sourceid": "88"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "90005",
@@ -1015,7 +1107,7 @@
 					"desc": "<p>Specifies how and where the data would be used. For instance, if the value is audio, then the requested resource must be audio data and not any other type of resource.</p>",
 					"instances":[ 
 						{
-							"id": "17",
+							"id": "16",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
@@ -1025,7 +1117,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "5",
+							"id": "3",
 							"uri": "https://www.territoiresentransitions.fr/robots.txt",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/robots.txt",
 							"method": "GET",
@@ -1035,7 +1127,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "7",
+							"id": "8",
 							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
 							"method": "GET",
@@ -1052,7 +1144,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Dest</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "7"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "90005",
@@ -1065,7 +1157,7 @@
 					"desc": "<p>Allows to differentiate between requests for navigating between HTML pages and requests for loading resources like images, audio etc.</p>",
 					"instances":[ 
 						{
-							"id": "16",
+							"id": "15",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
@@ -1085,7 +1177,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6",
+							"id": "7",
 							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
 							"method": "GET",
@@ -1102,7 +1194,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Mode</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "7"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "90005",
@@ -1115,7 +1207,7 @@
 					"desc": "<p>Specifies the relationship between request initiator's origin and target's origin.</p>",
 					"instances":[ 
 						{
-							"id": "15",
+							"id": "14",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
@@ -1135,7 +1227,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4",
+							"id": "6",
 							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
 							"method": "GET",
@@ -1152,7 +1244,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "7"
+					"sourceid": "1"
 				},
 				{
 					"pluginid": "90005",
@@ -1165,7 +1257,7 @@
 					"desc": "<p>Specifies if a navigation request was initiated by a user.</p>",
 					"instances":[ 
 						{
-							"id": "18",
+							"id": "17",
 							"uri": "https://www.territoiresentransitions.fr",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr",
 							"method": "GET",
@@ -1175,7 +1267,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "8",
+							"id": "4",
 							"uri": "https://www.territoiresentransitions.fr/robots.txt",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/robots.txt",
 							"method": "GET",
@@ -1185,7 +1277,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "10",
+							"id": "9",
 							"uri": "https://www.territoiresentransitions.fr/sitemap.xml",
 							"nodeName": "https:\/\/www.territoiresentransitions.fr\/sitemap.xml",
 							"method": "GET",
@@ -1202,77 +1294,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-User</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "7"
-				},
-				{
-					"pluginid": "10049",
-					"alertRef": "10049-3",
-					"alert": "Storable and Cacheable Content",
-					"name": "Storable and Cacheable Content",
-					"riskcode": "0",
-					"confidence": "2",
-					"riskdesc": "Informational (Medium)",
-					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
-					"instances":[ 
-						{
-							"id": "34",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/0d6d192d4341f61b.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/0d6d192d4341f61b.css",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "max-age=31536000",
-							"otherinfo": ""
-						},
-						{
-							"id": "53",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/50e0741f928730fa.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/50e0741f928730fa.css",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "max-age=31536000",
-							"otherinfo": ""
-						},
-						{
-							"id": "50",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/6c6e82507446b915.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/6c6e82507446b915.css",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "max-age=31536000",
-							"otherinfo": ""
-						},
-						{
-							"id": "40",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/ce178d2b3058a5fe.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/ce178d2b3058a5fe.css",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "max-age=31536000",
-							"otherinfo": ""
-						},
-						{
-							"id": "45",
-							"uri": "https://www.territoiresentransitions.fr/_next/static/css/f1c77c8d1723f9c8.css",
-							"nodeName": "https:\/\/www.territoiresentransitions.fr\/_next\/static\/css\/f1c77c8d1723f9c8.css",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "max-age=31536000",
-							"otherinfo": ""
-						}
-					],
-					"count": "5",
-					"systemic": true,
-					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
-					"otherinfo": "",
-					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
-					"cweid": "524",
-					"wascid": "13",
-					"sourceid": "43"
+					"sourceid": "1"
 				}
 			]
 		}
